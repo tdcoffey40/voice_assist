@@ -1,0 +1,27 @@
+[
+    {
+        "title": "Weather Report",
+        "description": "Provides the current weather for a given location.",
+        "start_command": "what's the weather",
+        "alternate_start_commands": [
+            "what's the weather like",
+            "weather in",
+            "weather for",
+            "what's the weather like in",
+            "what's the weather like for",
+            "tell me the weather for",
+            "give me the weather for"
+        ],
+        "file_path": "skills/get_weather/index.js"  
+    },
+    {
+        "title": "Get Time",
+        "description": "Provides the current time.",
+        "start_command": "what time is it",
+        "alternate_start_commands": [
+            "current time",
+            "tell me the time"
+        ],
+        "file_path": "skills/get_time/index.js"    
+    }
+]

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-grid"></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="status-text">LISTENING</div>
+        <div class="voice-orb">
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="wave"></div>
+            <div class="orb-core"></div>
+        </div>
+        <div class="waveform">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        <div class="subtitle">Voice Assistant Active</div>
+    </div>
+        <!-- Bottom-right toggle, voice selector, and response display -->
+        <div id="response-toggle-container">
+            <div id="voice-selector-wrapper">
+                <label for="voiceSelector" class="voice-label">Voice:</label>
+                <select id="voiceSelector" tabindex="0"></select>
+            </div>
+            <label class="toggle-label">
+                <input type="checkbox" id="responseToggle">
+                <span class="toggle-slider"></span>
+                <span class="toggle-text">Speak</span>
+            </label>
+            <div id="responseBox" class="response-box" style="display:none;"></div>
+        </div>
+
+    <script>
+        // Toggle logic for speak/display
+        const responseToggle = document.getElementById('responseToggle');
+        const responseBox = document.getElementById('responseBox');
+        const toggleText = document.querySelector('.toggle-text');
+        responseToggle.addEventListener('change', () => {
+            if (responseToggle.checked) {
+                toggleText.textContent = 'Speak';
+                responseBox.style.display = 'none';
+            } else {
+                toggleText.textContent = 'Display';
+                responseBox.style.display = 'block';
+            }
+        });
+        // Expose for JS
+        window.voiceResponseMode = () => responseToggle.checked ? 'speak' : 'display';
+        window.showResponse = (msg) => {
+            responseBox.textContent = msg;
+            responseBox.style.display = 'block';
+        };
+        window.hideResponse = () => {
+            responseBox.style.display = 'none';
+        };
+    </script>
+
+    <script src="index.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            startListening();
+            console.log('DOM is fully loaded and parsed');
+        });
+    </script>
+    
+    <script>
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
